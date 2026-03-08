@@ -1,0 +1,95 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/world_map_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mathis.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/guide_lina.svg" id="3"]
+
+[node name="WorldMapScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Carte du monde"
+
+[node name="InstructionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Selectionne une escale pour commencer l'aventure."
+
+[node name="GuideRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MathisPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/GuideRow"]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+stretch_mode = 5
+texture = ExtResource("2")
+
+[node name="GuidePortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/GuideRow"]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+stretch_mode = 5
+texture = ExtResource("3")
+
+[node name="GuideLabel" type="Label" parent="MarginContainer/VBoxContainer/GuideRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+autowrap_mode = 2
+text = "Mathis et Lina te guident vers la prochaine destination."
+
+[node name="MapPanel" type="Panel" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 2
+
+[node name="MapLabel" type="Label" parent="MarginContainer/VBoxContainer/MapPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Carte simplifiee\n\n[Europe]      [Asie]\n\n     * Maroc"
+
+[node name="MissionButton" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Lancer la mission"

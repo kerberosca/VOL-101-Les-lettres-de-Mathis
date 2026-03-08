@@ -1,0 +1,50 @@
+{
+  "missions": [
+    {
+      "id": "maroc_01",
+      "country": "Maroc",
+      "title": "Premiere escale au Maroc",
+      "summary": "Lis la lettre de Mathis, reponds au quiz, fais une activite culturelle et ecris une reponse.",
+      "letter_title": "Lettre de Mathis",
+      "letter_body": "Bonjour,\n\nJe suis arrive au Maroc et je pense a toi. Dans le marche, j'ai vu des tapis, des lanternes et des epices. Les gens sont tres gentils et accueillants.\n\nJ'espere que ma lettre te donne envie de decouvrir ce pays avec moi.\n\nA bientot,\nMathis",
+      "quiz_questions": [
+        {
+          "question": "Dans quel pays Mathis est-il arrive ?",
+          "choices": ["Le Maroc", "Le Canada", "L'Italie"],
+          "correct_index": 0
+        },
+        {
+          "question": "Que voit Mathis dans le marche ?",
+          "choices": ["Des skis", "Des tapis, lanternes et epices", "Des ordinateurs"],
+          "correct_index": 1
+        },
+        {
+          "question": "Comment sont les gens selon Mathis ?",
+          "choices": ["Gentils et accueillants", "Faches", "Silencieux"],
+          "correct_index": 0
+        },
+        {
+          "question": "Quel est le but de la lettre ?",
+          "choices": ["Parler de sport", "Donner envie de decouvrir le Maroc", "Faire un dessin"],
+          "correct_index": 1
+        }
+      ],
+      "culture_items": [
+        {
+          "label": "Tapis",
+          "word": "Objet tisse decoratif"
+        },
+        {
+          "label": "Lanternes",
+          "word": "Objets lumineux colores"
+        },
+        {
+          "label": "Epices",
+          "word": "Ingredients qui donnent du gout"
+        }
+      ],
+      "writing_prompt": "Ecris entre 2 et 4 phrases pour repondre a Mathis.",
+      "badge_name": "Explorateur du Maroc"
+    }
+  ]
+}

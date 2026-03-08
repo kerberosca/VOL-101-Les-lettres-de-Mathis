@@ -1,0 +1,98 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/quiz_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/guide_lina.svg" id="2"]
+
+[node name="QuizScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quiz de comprehension"
+
+[node name="TopHudRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ProgressLabel" type="Label" parent="MarginContainer/VBoxContainer/TopHudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Question 1 / 4"
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/VBoxContainer/TopHudRow"]
+layout_mode = 2
+horizontal_alignment = 2
+text = "Score: 0"
+
+[node name="GuideRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GuidePortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/GuideRow"]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+stretch_mode = 5
+texture = ExtResource("2")
+
+[node name="GuideHintLabel" type="Label" parent="MarginContainer/VBoxContainer/GuideRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+autowrap_mode = 2
+text = "Lina: lis bien la question et choisis la meilleure reponse."
+
+[node name="QuestionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Question"
+
+[node name="ChoiceAButton" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Choix A"
+
+[node name="ChoiceBButton" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Choix B"
+
+[node name="ChoiceCButton" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Choix C"
+
+[node name="FeedbackLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 2
+text = ""
