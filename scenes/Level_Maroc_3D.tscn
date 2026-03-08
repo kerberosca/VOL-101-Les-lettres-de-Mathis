@@ -1,0 +1,336 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player3D.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/NPC3D.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/LetterFragment3D.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ExitGate3D.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/MarketInteractable3D.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/AmbientAudioZone3D.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/dust_field_3d.gd" id="7"]
+
+[sub_resource type="Environment" id="1"]
+background_mode = 1
+background_color = Color(0.96, 0.83, 0.68, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.64, 0.52, 1)
+ambient_light_energy = 0.52
+tonemap_exposure = 0.88
+tonemap_white = 1.0
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(44, 1, 34)
+
+[sub_resource type="BoxMesh" id="3"]
+size = Vector3(44, 1, 34)
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_color = Color(0.83, 0.68, 0.46, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="5"]
+size = Vector3(44, 3.2, 1)
+
+[sub_resource type="BoxShape3D" id="6"]
+size = Vector3(1, 3.2, 34)
+
+[sub_resource type="BoxMesh" id="7"]
+size = Vector3(44, 3.2, 1)
+
+[sub_resource type="BoxMesh" id="8"]
+size = Vector3(1, 3.2, 34)
+
+[sub_resource type="StandardMaterial3D" id="9"]
+albedo_color = Color(0.63, 0.45, 0.31, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="10"]
+size = Vector3(5.5, 2.0, 2.2)
+
+[sub_resource type="BoxShape3D" id="11"]
+size = Vector3(2.0, 2.0, 6.0)
+
+[sub_resource type="BoxShape3D" id="12"]
+size = Vector3(5.0, 2.0, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="13"]
+albedo_color = Color(0.78, 0.41, 0.23, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="14"]
+size = Vector3(14, 0.08, 7)
+
+[sub_resource type="StandardMaterial3D" id="15"]
+albedo_color = Color(0.59, 0.23, 0.17, 1)
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="16"]
+size = Vector3(5.8, 0.14, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="17"]
+albedo_color = Color(0.84, 0.58, 0.31, 1)
+roughness = 0.66
+
+[sub_resource type="BoxMesh" id="18"]
+size = Vector3(1.4, 1.0, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="19"]
+albedo_color = Color(0.65, 0.32, 0.2, 1)
+roughness = 0.84
+
+[sub_resource type="SphereMesh" id="20"]
+radius = 0.34
+
+[sub_resource type="StandardMaterial3D" id="21"]
+albedo_color = Color(0.87, 0.62, 0.19, 1)
+roughness = 0.52
+
+[node name="Level_Maroc_3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -18, 0)
+light_energy = 1.08
+light_color = Color(1, 0.94, 0.84, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-38, 155, 0)
+light_energy = 0.3
+light_color = Color(0.91, 0.95, 1, 1)
+shadow_enabled = false
+
+[node name="MarketLampA" type="OmniLight3D" parent="."]
+position = Vector3(-6, 5.4, 2)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 0.95
+omni_range = 16.0
+shadow_enabled = true
+
+[node name="MarketLampB" type="OmniLight3D" parent="."]
+position = Vector3(9, 5.2, -2)
+light_color = Color(1, 0.79, 0.55, 1)
+light_energy = 0.88
+omni_range = 15.0
+shadow_enabled = false
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("3")
+material_override = SubResource("4")
+
+[node name="MarketCarpet" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.04, 1)
+mesh = SubResource("14")
+material_override = SubResource("15")
+
+[node name="CanopyA" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 2.25, 0)
+mesh = SubResource("16")
+material_override = SubResource("17")
+
+[node name="CanopyB" type="MeshInstance3D" parent="."]
+position = Vector3(4, 2.25, 5)
+mesh = SubResource("16")
+material_override = SubResource("17")
+
+[node name="CanopyC" type="MeshInstance3D" parent="."]
+position = Vector3(12, 2.25, -4)
+mesh = SubResource("16")
+material_override = SubResource("17")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="CrateA" type="MeshInstance3D" parent="Props"]
+position = Vector3(-2.8, 0.5, 8.8)
+mesh = SubResource("18")
+material_override = SubResource("19")
+
+[node name="CrateB" type="MeshInstance3D" parent="Props"]
+position = Vector3(6.4, 0.5, 8.9)
+mesh = SubResource("18")
+material_override = SubResource("19")
+
+[node name="SpiceBasketA" type="MeshInstance3D" parent="Props"]
+position = Vector3(-5.8, 0.32, 4.9)
+mesh = SubResource("20")
+material_override = SubResource("21")
+
+[node name="SpiceBasketB" type="MeshInstance3D" parent="Props"]
+position = Vector3(-5.0, 0.32, 4.3)
+mesh = SubResource("20")
+material_override = SubResource("21")
+
+[node name="SpiceBasketC" type="MeshInstance3D" parent="Props"]
+position = Vector3(-6.5, 0.32, 4.2)
+mesh = SubResource("20")
+material_override = SubResource("21")
+
+[node name="Bounds" type="Node3D" parent="."]
+
+[node name="WallNorth" type="StaticBody3D" parent="Bounds"]
+position = Vector3(0, 1.6, -17)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bounds/WallNorth"]
+shape = SubResource("5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bounds/WallNorth"]
+mesh = SubResource("7")
+material_override = SubResource("9")
+
+[node name="WallSouth" type="StaticBody3D" parent="Bounds"]
+position = Vector3(0, 1.6, 17)
+
+[node name="CollisionShape2" type="CollisionShape3D" parent="Bounds/WallSouth"]
+shape = SubResource("5")
+
+[node name="MeshInstance2" type="MeshInstance3D" parent="Bounds/WallSouth"]
+mesh = SubResource("7")
+material_override = SubResource("9")
+
+[node name="WallWest" type="StaticBody3D" parent="Bounds"]
+position = Vector3(-22, 1.6, 0)
+
+[node name="CollisionShape3" type="CollisionShape3D" parent="Bounds/WallWest"]
+shape = SubResource("6")
+
+[node name="MeshInstance3" type="MeshInstance3D" parent="Bounds/WallWest"]
+mesh = SubResource("8")
+material_override = SubResource("9")
+
+[node name="WallEast" type="StaticBody3D" parent="Bounds"]
+position = Vector3(22, 1.6, 0)
+
+[node name="CollisionShape4" type="CollisionShape3D" parent="Bounds/WallEast"]
+shape = SubResource("6")
+
+[node name="MeshInstance4" type="MeshInstance3D" parent="Bounds/WallEast"]
+mesh = SubResource("8")
+material_override = SubResource("9")
+
+[node name="Stalls" type="Node3D" parent="."]
+
+[node name="StallA" type="StaticBody3D" parent="Stalls"]
+position = Vector3(-8, 1.0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stalls/StallA"]
+shape = SubResource("10")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stalls/StallA"]
+mesh = SubResource("3")
+scale = Vector3(0.125, 2, 0.0647059)
+material_override = SubResource("13")
+
+[node name="StallB" type="StaticBody3D" parent="Stalls"]
+position = Vector3(4, 1.0, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stalls/StallB"]
+shape = SubResource("11")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stalls/StallB"]
+mesh = SubResource("3")
+scale = Vector3(0.0454545, 2, 0.176471)
+material_override = SubResource("13")
+
+[node name="StallC" type="StaticBody3D" parent="Stalls"]
+position = Vector3(12, 1.0, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stalls/StallC"]
+shape = SubResource("12")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stalls/StallC"]
+mesh = SubResource("3")
+scale = Vector3(0.113636, 2, 0.0588235)
+material_override = SubResource("13")
+
+[node name="DustField" type="Node3D" parent="."]
+position = Vector3(0, 0.2, 0)
+script = ExtResource("7")
+particle_count = 120
+area_size = Vector3(36, 7, 24)
+drift_speed = 0.45
+
+[node name="AudioZone_Crowd" parent="." instance=ExtResource("6")]
+position = Vector3(-5, 0, 3)
+zone_name = "Brouhaha du souk"
+ambience_type = "crowd"
+base_volume_db = -16.0
+tone_gain = 0.38
+
+[node name="AudioZone_Wind" parent="." instance=ExtResource("6")]
+position = Vector3(11, 0, -9)
+zone_name = "Vent des ruelles"
+ambience_type = "wind"
+base_volume_db = -20.0
+tone_gain = 0.28
+
+[node name="AudioZone_Chimes" parent="." instance=ExtResource("6")]
+position = Vector3(2, 0, 10)
+zone_name = "Lanternes"
+ambience_type = "chimes"
+base_volume_db = -19.0
+tone_gain = 0.32
+
+[node name="SpiceStandInteract" parent="." instance=ExtResource("5")]
+position = Vector3(-6, 0, 4)
+interaction_id = "spice_stand"
+display_name = "Etal d'epices"
+interaction_text = "Tu sens le cumin, le safran et la cannelle. L'energie du marche te donne de l'allant."
+repeat_text = "Les epices racontent les routes commerciales et les traditions du Maroc."
+speed_boost_multiplier = 1.25
+speed_boost_duration = 8.0
+grants_hint = false
+
+[node name="LanternHintInteract" parent="." instance=ExtResource("5")]
+position = Vector3(9, 0, -1)
+interaction_id = "lantern_hint"
+display_name = "Lanternes guide"
+interaction_text = "Les lanternes tracent une piste lumineuse. Observe leur direction pour retrouver un fragment."
+repeat_text = "Les lanternes du souk t'aident encore a te reperer."
+speed_boost_multiplier = 1.0
+speed_boost_duration = 0.0
+grants_hint = true
+
+[node name="Player3D" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 13)
+
+[node name="NPC_1" parent="." instance=ExtResource("2")]
+position = Vector3(-14, 0, 10)
+npc_id = "npc_1"
+npc_name = "Amina"
+
+[node name="NPC_2" parent="." instance=ExtResource("2")]
+position = Vector3(14, 0, 7)
+npc_id = "npc_2"
+npc_name = "Youssef"
+
+[node name="Fragment_1" parent="." instance=ExtResource("3")]
+position = Vector3(-2, 0, 11)
+fragment_id = "fragment_1"
+starts_visible = true
+requires_skill = false
+locked_until_npc = false
+
+[node name="Fragment_2" parent="." instance=ExtResource("3")]
+position = Vector3(16, 0, 7)
+fragment_id = "fragment_2"
+starts_visible = false
+requires_skill = false
+locked_until_npc = true
+
+[node name="Fragment_3" parent="." instance=ExtResource("3")]
+position = Vector3(15, 0, -11)
+fragment_id = "fragment_3"
+starts_visible = true
+requires_skill = true
+locked_until_npc = false
+
+[node name="ExitGate" parent="." instance=ExtResource("4")]
+position = Vector3(0, 0, -15.7)

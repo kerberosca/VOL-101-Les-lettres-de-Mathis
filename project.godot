@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="VOL 101 - Les lettres de Mathis"
-run/main_scene="res://scenes/Main.tscn"
+run/main_scene="res://scenes/Main3D.tscn"
 config/features=PackedStringArray("4.6")
 
 [display]

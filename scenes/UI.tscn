@@ -1,0 +1,102 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui.gd" id="1"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="TopMargin" type="MarginContainer" parent="."]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 520.0
+offset_bottom = 208.0
+
+[node name="HUDPanel" type="Panel" parent="TopMargin"]
+layout_mode = 2
+
+[node name="HUDVBox" type="VBoxContainer" parent="TopMargin/HUDPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="MissionTitleLabel" type="Label" parent="TopMargin/HUDPanel/HUDVBox"]
+layout_mode = 2
+text = "VOL 101 - Aventure des escales"
+
+[node name="ObjectiveLabel" type="Label" parent="TopMargin/HUDPanel/HUDVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Objectif"
+
+[node name="FragmentsLabel" type="Label" parent="TopMargin/HUDPanel/HUDVBox"]
+layout_mode = 2
+text = "Fragments: 0/3"
+
+[node name="SkillLabel" type="Label" parent="TopMargin/HUDPanel/HUDVBox"]
+layout_mode = 2
+text = "Competence"
+
+[node name="MissionStatusLabel" type="Label" parent="TopMargin/HUDPanel/HUDVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Statut mission"
+
+[node name="BottomMargin" type="MarginContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -172.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DialoguePanel" type="Panel" parent="BottomMargin"]
+layout_mode = 2
+
+[node name="DialogueVBox" type="VBoxContainer" parent="BottomMargin/DialoguePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="DialogueSpeakerLabel" type="Label" parent="BottomMargin/DialoguePanel/DialogueVBox"]
+layout_mode = 2
+text = "Personnage"
+
+[node name="DialogueTextLabel" type="Label" parent="BottomMargin/DialoguePanel/DialogueVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Dialogue"
+
+[node name="InteractionHintLabel" type="Label" parent="."]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 52.0
+horizontal_alignment = 2
+text = "Interagir"
+
+[node name="DialogueTimer" type="Timer" parent="."]
+wait_time = 5.5
+one_shot = true

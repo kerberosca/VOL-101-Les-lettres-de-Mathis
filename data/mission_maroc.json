@@ -1,0 +1,25 @@
+{
+  "mission_id": "maroc_market_001",
+  "title": "VOL 101 - Aventure des escales",
+  "objective": "Retrouve les 3 fragments de la lettre de Mathis dans le marche du Maroc.",
+  "npc_dialogues": {
+    "npc_1": {
+      "intro": "Le vent du marche a disperse la lettre de Mathis. Cherche pres des etals et des epices.",
+      "reminder": "Indice: un fragment est visible pres du centre du marche.",
+      "after_fragment": "Excellent, tu as retrouve un premier fragment. Continue, il en manque encore."
+    },
+    "npc_2": {
+      "intro": "Trouve d'abord un fragment, puis je te donnerai une epreuve rapide.",
+      "question": "Question: Quel element du marche sent tres bon ? Les epices. Bravo ! Tu debloques Oeil d'explorateur.",
+      "reward": "Je t'ouvre l'acces au deuxieme fragment, juste a cote de moi.",
+      "after_skill": "Ton Oeil d'explorateur est actif: le dernier fragment cache peut maintenant etre vu."
+    }
+  },
+  "fragment_texts": {
+    "fragment_1": "...je suis arrive au Maroc, les couleurs du marche sont incroyables...",
+    "fragment_2": "...les gens sont chaleureux et les epices parfument les ruelles...",
+    "fragment_3": "...j'ai hate de partager cette aventure avec toi. Mathis."
+  },
+  "unlock_skill_name": "Oeil d'explorateur",
+  "completion_message": "Mission accomplie. Tu as reconstitue la lettre de Mathis et ouvert la sortie."
+}

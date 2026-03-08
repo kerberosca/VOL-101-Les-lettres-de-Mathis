@@ -1,36 +1,29 @@
 extends Node
 class_name MissionManager
 
-const MISSIONS_FILE_PATH: String = "res://data/missions.json"
+const DEFAULT_MISSION_PATH: String = "res://data/mission_maroc.json"
 
-var missions: Array = []
-var current_mission: Dictionary = {}
+var mission_data: Dictionary = {}
+var collected_fragments: Dictionary = {}
+var unlocked_skills: Dictionary = {}
+var flags: Dictionary = {}
+var mission_finished: bool = false
 
-var session_state: Dictionary = {
-	"quiz_answers": [],
-	"quiz_score": 0,
-	"quiz_total": 0,
-	"culture_score": 0,
-	"culture_total": 0,
-	"writing_text": ""
-}
-
-signal missions_loaded(count: int)
-signal mission_selected(mission_id: String)
+signal mission_loaded
+signal state_changed(state: Dictionary)
+signal fragment_collected(fragment_id: String, found_count: int, total_count: int)
+signal skill_unlocked(skill_name: String)
+signal mission_completed
 
 
-func load_missions() -> bool:
-	missions.clear()
-	current_mission.clear()
-	reset_session()
-
-	if not FileAccess.file_exists(MISSIONS_FILE_PATH):
-		push_error("MissionManager: missions.json not found at %s" % MISSIONS_FILE_PATH)
+func load_mission(path: String = DEFAULT_MISSION_PATH) -> bool:
+	if not FileAccess.file_exists(path):
+		push_error("MissionManager: mission file not found: %s" % path)
 		return false
 
-	var file: FileAccess = FileAccess.open(MISSIONS_FILE_PATH, FileAccess.READ)
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		push_error("MissionManager: unable to open missions file.")
+		push_error("MissionManager: cannot open mission file.")
 		return false
 
 	var json_text: String = file.get_as_text()
@@ -39,176 +32,202 @@ func load_missions() -> bool:
 	var json: JSON = JSON.new()
 	var parse_result: int = json.parse(json_text)
 	if parse_result != OK:
-		push_error("MissionManager: JSON parse error on line %d (%s)." % [json.get_error_line(), json.get_error_message()])
+		push_error("MissionManager: JSON parse error line %d (%s)." % [json.get_error_line(), json.get_error_message()])
 		return false
 
 	if typeof(json.data) != TYPE_DICTIONARY:
-		push_error("MissionManager: root JSON value must be an object.")
+		push_error("MissionManager: mission root must be a dictionary.")
 		return false
 
-	var root: Dictionary = json.data
-	if not root.has("missions") or typeof(root["missions"]) != TYPE_ARRAY:
-		push_error("MissionManager: 'missions' must be an array.")
+	mission_data = json.data
+	if not _has_required_fields(mission_data):
+		push_error("MissionManager: mission JSON missing required fields.")
 		return false
 
-	for raw_mission in root["missions"]:
-		if _is_valid_mission(raw_mission):
-			missions.append(raw_mission)
-		else:
-			push_warning("MissionManager: skipped invalid mission entry.")
-
-	if missions.is_empty():
-		push_error("MissionManager: no valid mission found in JSON.")
-		return false
-
-	current_mission = missions[0]
-	missions_loaded.emit(missions.size())
-	mission_selected.emit(get_current_mission_id())
+	reset_progress()
+	mission_loaded.emit()
 	return true
 
 
-func _is_valid_mission(mission_data: Variant) -> bool:
-	if typeof(mission_data) != TYPE_DICTIONARY:
-		return false
-
+func _has_required_fields(data: Dictionary) -> bool:
 	var required_fields: Array = [
-		"id",
-		"country",
+		"mission_id",
 		"title",
-		"letter_title",
-		"letter_body",
-		"quiz_questions",
-		"culture_items",
-		"badge_name"
+		"objective",
+		"npc_dialogues",
+		"fragment_texts",
+		"unlock_skill_name",
+		"completion_message"
 	]
 
 	for field_name in required_fields:
-		if not mission_data.has(field_name):
-			push_warning("MissionManager: missing field '%s'." % field_name)
+		if not data.has(field_name):
+			push_warning("MissionManager: missing field '%s'." % str(field_name))
 			return false
 
-	if typeof(mission_data["quiz_questions"]) != TYPE_ARRAY:
-		return false
-
-	if typeof(mission_data["culture_items"]) != TYPE_ARRAY:
-		return false
-
 	return true
 
 
-func get_all_missions() -> Array:
-	return missions
+func reset_progress() -> void:
+	collected_fragments.clear()
+	unlocked_skills.clear()
+	flags.clear()
+	flags["fragment_2_available"] = false
+	mission_finished = false
+	_emit_state_changed()
 
 
-func select_mission_by_index(index: int) -> bool:
-	if index < 0 or index >= missions.size():
+func get_mission_id() -> String:
+	return str(mission_data.get("mission_id", ""))
+
+
+func get_title() -> String:
+	return str(mission_data.get("title", "Mission"))
+
+
+func get_objective() -> String:
+	return str(mission_data.get("objective", ""))
+
+
+func get_unlock_skill_name() -> String:
+	return str(mission_data.get("unlock_skill_name", "Oeil d'explorateur"))
+
+
+func get_completion_message() -> String:
+	return str(mission_data.get("completion_message", "Mission reussie."))
+
+
+func get_total_fragments() -> int:
+	var fragment_texts: Dictionary = _get_fragment_texts_dict()
+	return fragment_texts.size()
+
+
+func get_found_fragment_count() -> int:
+	return collected_fragments.size()
+
+
+func is_fragment_collected(fragment_id: String) -> bool:
+	return collected_fragments.has(fragment_id)
+
+
+func has_fragment_id(fragment_id: String) -> bool:
+	var fragment_texts: Dictionary = _get_fragment_texts_dict()
+	return fragment_texts.has(fragment_id)
+
+
+func collect_fragment(fragment_id: String) -> bool:
+	if mission_finished:
 		return false
 
-	current_mission = missions[index]
-	mission_selected.emit(get_current_mission_id())
+	if fragment_id.is_empty():
+		return false
+
+	if not has_fragment_id(fragment_id):
+		push_warning("MissionManager: unknown fragment id '%s'." % fragment_id)
+		return false
+
+	if collected_fragments.has(fragment_id):
+		return false
+
+	collected_fragments[fragment_id] = true
+
+	var found_count: int = get_found_fragment_count()
+	var total_count: int = get_total_fragments()
+	fragment_collected.emit(fragment_id, found_count, total_count)
+	_emit_state_changed()
 	return true
 
 
-func select_mission_by_id(mission_id: String) -> bool:
-	for mission in missions:
-		if str(mission.get("id", "")) == mission_id:
-			current_mission = mission
-			mission_selected.emit(mission_id)
-			return true
-	return false
+func get_fragment_text(fragment_id: String) -> String:
+	var fragment_texts: Dictionary = _get_fragment_texts_dict()
+	return str(fragment_texts.get(fragment_id, ""))
 
 
-func get_current_mission() -> Dictionary:
-	return current_mission
+func _get_fragment_texts_dict() -> Dictionary:
+	var value: Variant = mission_data.get("fragment_texts", {})
+	if typeof(value) == TYPE_DICTIONARY:
+		return value
+	return {}
 
 
-func get_current_mission_id() -> String:
-	return str(current_mission.get("id", ""))
+func unlock_skill(skill_name: String) -> bool:
+	if skill_name.is_empty():
+		return false
+
+	if unlocked_skills.has(skill_name):
+		return false
+
+	unlocked_skills[skill_name] = true
+	skill_unlocked.emit(skill_name)
+	_emit_state_changed()
+	return true
 
 
-func get_quiz_questions() -> Array:
-	if current_mission.is_empty():
-		return []
-
-	var quiz_questions: Variant = current_mission.get("quiz_questions", [])
-	if typeof(quiz_questions) == TYPE_ARRAY:
-		return quiz_questions
-	return []
+func is_skill_unlocked(skill_name: String) -> bool:
+	if skill_name.is_empty():
+		return false
+	return unlocked_skills.has(skill_name)
 
 
-func get_culture_items() -> Array:
-	if current_mission.is_empty():
-		return []
-
-	var culture_items: Variant = current_mission.get("culture_items", [])
-	if typeof(culture_items) == TYPE_ARRAY:
-		return culture_items
-	return []
+func set_flag(flag_name: String, value: Variant) -> void:
+	flags[flag_name] = value
+	_emit_state_changed()
 
 
-func calculate_quiz_score(user_answers: Array) -> int:
-	var questions: Array = get_quiz_questions()
-	var score: int = 0
-
-	for index in range(mini(questions.size(), user_answers.size())):
-		var question: Dictionary = questions[index]
-		var expected_index: int = int(question.get("correct_index", -1))
-		var selected_index: int = int(user_answers[index])
-		if selected_index == expected_index:
-			score += 1
-
-	return score
+func get_flag(flag_name: String, default_value: Variant = false) -> Variant:
+	return flags.get(flag_name, default_value)
 
 
-func reset_session() -> void:
-	session_state = {
-		"quiz_answers": [],
-		"quiz_score": 0,
-		"quiz_total": 0,
-		"culture_score": 0,
-		"culture_total": 0,
-		"writing_text": ""
-	}
+func is_exit_unlocked() -> bool:
+	var total: int = get_total_fragments()
+	if total <= 0:
+		return false
+	return get_found_fragment_count() >= total
 
 
-func set_quiz_result(answers: Array, score: int, total: int) -> void:
-	session_state["quiz_answers"] = answers.duplicate()
-	session_state["quiz_score"] = maxi(score, 0)
-	session_state["quiz_total"] = maxi(total, 0)
+func complete_mission() -> void:
+	if mission_finished:
+		return
+
+	mission_finished = true
+	mission_completed.emit()
+	_emit_state_changed()
 
 
-func set_culture_result(score: int, total: int) -> void:
-	session_state["culture_score"] = maxi(score, 0)
-	session_state["culture_total"] = maxi(total, 0)
+func is_mission_completed() -> bool:
+	return mission_finished
 
 
-func set_writing_text(text: String) -> void:
-	session_state["writing_text"] = text.strip_edges()
+func get_dialogue(npc_id: String, line_key: String, fallback: String = "") -> String:
+	var npc_dialogues_value: Variant = mission_data.get("npc_dialogues", {})
+	if typeof(npc_dialogues_value) != TYPE_DICTIONARY:
+		return fallback
+
+	var npc_dialogues: Dictionary = npc_dialogues_value
+	if not npc_dialogues.has(npc_id):
+		return fallback
+
+	var npc_lines_value: Variant = npc_dialogues.get(npc_id, {})
+	if typeof(npc_lines_value) != TYPE_DICTIONARY:
+		return fallback
+
+	var npc_lines: Dictionary = npc_lines_value
+	return str(npc_lines.get(line_key, fallback))
 
 
-func get_session_state() -> Dictionary:
-	return session_state
-
-
-func build_result_data() -> Dictionary:
-	var quiz_score: int = int(session_state.get("quiz_score", 0))
-	var quiz_total: int = int(session_state.get("quiz_total", 0))
-	var culture_score: int = int(session_state.get("culture_score", 0))
-	var culture_total: int = int(session_state.get("culture_total", 0))
-
-	var quiz_ratio: float = 0.0 if quiz_total == 0 else float(quiz_score) / float(quiz_total)
-	var culture_ratio: float = 0.0 if culture_total == 0 else float(culture_score) / float(culture_total)
-	var combined_ratio: float = (quiz_ratio + culture_ratio) * 0.5
-	var progression_level: int = clampi(1 + int(round(combined_ratio * 4.0)), 1, 5)
-	var badge_name: String = str(current_mission.get("badge_name", "Explorateur"))
-	var writing_text: String = str(session_state.get("writing_text", ""))
-
+func get_state() -> Dictionary:
+	var skill_name: String = get_unlock_skill_name()
 	return {
-		"quiz_score": quiz_score,
-		"quiz_total": quiz_total,
-		"culture_score": culture_score,
-		"culture_total": culture_total,
-		"badge_name": badge_name,
-		"progression_level": progression_level,
-		"writing_text": writing_text
+		"title": get_title(),
+		"objective": get_objective(),
+		"fragments_found": get_found_fragment_count(),
+		"fragments_total": get_total_fragments(),
+		"skill_name": skill_name,
+		"skill_unlocked": is_skill_unlocked(skill_name),
+		"exit_unlocked": is_exit_unlocked(),
+		"mission_completed": mission_finished
 	}
+
+
+func _emit_state_changed() -> void:
+	state_changed.emit(get_state())

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/exit_gate_3d.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(3.2, 2.6, 0.9)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(3.0, 2.3, 0.45)
+
+[node name="ExitGate3D" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("1")
+
+[node name="GateMesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.15, 0)
+mesh = SubResource("2")
+
+[node name="StatusLabel3D" type="Label3D" parent="."]
+position = Vector3(0, 2.8, 0)
+billboard = 1
+pixel_size = 0.007
+outline_size = 8
+text = "SORTIE"
